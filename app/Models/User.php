@@ -6,6 +6,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -29,7 +30,7 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
-protected $fillable =['name','email','password','image'];
+protected $fillable =['name','email','password','is_admin','image'];
     /**
      * Get the attributes that should be cast.
      *
@@ -40,6 +41,14 @@ protected $fillable =['name','email','password','image'];
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_admin' => 'boolean',
         ];
+    }
+     public function Posts():HasMany{
+        return $this->hasMany(Post::class);
+    }
+    
+    public function Categories():HasMany{
+        return $this->hasMany(Category::class);
     }
 }
